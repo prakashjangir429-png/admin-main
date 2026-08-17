@@ -1,0 +1,812 @@
+{
+    "pageTypes": [
+        {
+            "type": "home",
+            "label": "Home Page",
+            "sections": [
+                {
+                    "key": "heroSection",
+                    "label": "Hero Section",
+                    "fields": [
+                        {
+                            "name": "item",
+                            "type": "repeater",
+                            "label": "Hero item",
+                            "fields": [
+                                {
+                                    "name": "Heading",
+                                    "type": "text",
+                                    "label": "Heading"
+                                },
+                                {
+                                    "name": "tag",
+                                    "type": "text",
+                                    "label": "tags"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "image",
+                                    "type": "image",
+                                    "label": "Hero Image"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "servicesSection",
+                    "label": "Services Section",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Service Title"
+                        },
+                        {
+                            "name": "points",
+                            "type": "textarea",
+                            "label": "Points"
+                        },
+                        {
+                            "name": "description",
+                            "type": "textarea",
+                            "label": "Service Description"
+                        },
+                        {
+                            "name": "item",
+                            "type": "repeater",
+                            "label": "Services item",
+                            "fields": [
+                                {
+                                    "name": "Heading",
+                                    "type": "text",
+                                    "label": "Heading"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "image",
+                                    "type": "image",
+                                    "label": "Hero Image"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "stats",
+                            "type": "repeater",
+                            "label": "stats item",
+                            "fields": [
+                                {
+                                    "name": "Heading",
+                                    "type": "text",
+                                    "label": "Heading"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "icon Image"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "overService",
+                    "label": "Over Service",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "richtext",
+                            "label": "Description"
+                        }
+                    ]
+                },
+                {
+                    "key": "offer",
+                    "label": "Offers",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "title",
+                                    "type": "text",
+                                    "label": "Title"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "points",
+                                    "type": "textarea",
+                                    "label": "Points"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "solution",
+                    "label": "Solutions",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "richtext",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "title",
+                                    "type": "text",
+                                    "label": "Title"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "weServe",
+                    "label": "We Serve",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "richtext",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "title",
+                                    "type": "text",
+                                    "label": "Title"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "testimonialSection",
+                    "label": "Testimonials",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        }
+                    ]
+                },
+                {
+                    "key": "blogSection",
+                    "label": "Blogs",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        }
+                    ]
+                },
+                {
+                    "key": "faqSection",
+                    "label": "FAQ Section",
+                    "type": "repeater",
+                    "fields": [
+                        {
+                            "name": "question",
+                            "type": "text",
+                            "label": "Question"
+                        },
+                        {
+                            "name": "answer",
+                            "type": "textarea",
+                            "label": "Answer"
+                        }
+                    ]
+                },
+                {
+                    "key": "cta",
+                    "label": "cta",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "image",
+                            "type": "image",
+                            "label": "Image"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "About",
+            "label": "About Page",
+            "sections": [
+                {
+                    "key": "heroSection",
+                    "label": "Hero Section",
+                    "fields": [
+                        {
+                            "name": "item",
+                            "type": "repeater",
+                            "label": "Hero item",
+                            "fields": [
+                                {
+                                    "name": "Heading",
+                                    "type": "text",
+                                    "label": "Heading"
+                                },
+                                {
+                                    "name": "tag",
+                                    "type": "text",
+                                    "label": "tags"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "image",
+                                    "type": "image",
+                                    "label": "Hero Image"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "servicesSection",
+                    "label": "Services Section",
+                    "fields": [
+                        {
+                            "name": "item",
+                            "type": "repeater",
+                            "label": "Services item",
+                            "fields": [
+                                {
+                                    "name": "Heading",
+                                    "type": "text",
+                                    "label": "Heading"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "label": "Description"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "stats",
+                            "type": "repeater",
+                            "label": "stats item",
+                            "fields": [
+                                {
+                                    "name": "Heading",
+                                    "type": "text",
+                                    "label": "Heading"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "icon Image"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "values",
+                    "label": "values",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "title",
+                                    "type": "text",
+                                    "label": "Title"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "points",
+                                    "type": "textarea",
+                                    "label": "Points"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "journey",
+                    "label": "journey",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "richtext",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "title",
+                                    "type": "text",
+                                    "label": "Title"
+                                },
+                                {
+                                    "name": "year",
+                                    "type": "text",
+                                    "label": "year"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "working",
+                    "label": "Working",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "richtext",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "title",
+                                    "type": "text",
+                                    "label": "Title"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "teams",
+                    "label": "Teams",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "richtext",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Image"
+                                },
+                                {
+                                    "name": "position",
+                                    "type": "text",
+                                    "label": "position"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "testimonialSection",
+                    "label": "Testimonials",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        }
+                    ]
+                },
+                {
+                    "key": "cta",
+                    "label": "cta",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "image",
+                            "type": "image",
+                            "label": "Image"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "service",
+            "label": "Service Page",
+            "sections": [
+                {
+                    "key": "heroSection",
+                    "label": "Hero Section",
+                    "fields": [
+                        {
+                            "name": "item",
+                            "type": "repeater",
+                            "label": "Hero item",
+                            "fields": [
+                                {
+                                    "name": "Heading",
+                                    "type": "text",
+                                    "label": "Heading"
+                                },
+                                {
+                                    "name": "tag",
+                                    "type": "text",
+                                    "label": "tags"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "image",
+                                    "type": "image",
+                                    "label": "Hero Image"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "servicesSection",
+                    "label": "Services Section",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "item",
+                            "type": "repeater",
+                            "label": "Services item",
+                            "fields": [
+                                {
+                                    "name": "Heading",
+                                    "type": "text",
+                                    "label": "Heading"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "textarea",
+                                    "label": "Description"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "Stacks",
+                    "label": "stacks",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "title",
+                                    "type": "text",
+                                    "label": "Title"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "points",
+                                    "type": "textarea",
+                                    "label": "Points"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "Process",
+                    "label": "process",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "items",
+                            "type": "repeater",
+                            "label": "items",
+                            "fields": [
+                                {
+                                    "name": "title",
+                                    "type": "text",
+                                    "label": "Title"
+                                },
+                                {
+                                    "name": "icon",
+                                    "type": "image",
+                                    "label": "Icon"
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "richtext",
+                                    "label": "Description"
+                                },
+                                {
+                                    "name": "points",
+                                    "type": "textarea",
+                                    "label": "Points"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "testimonialSection",
+                    "label": "Testimonials",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        }
+                    ]
+                },
+                {
+                    "key": "blogSection",
+                    "label": "Blogs",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        }
+                    ]
+                },
+                {
+                    "key": "cta",
+                    "label": "cta",
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                        },
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        },
+                        {
+                            "name": "image",
+                            "type": "image",
+                            "label": "Image"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
