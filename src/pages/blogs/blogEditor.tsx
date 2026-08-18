@@ -70,6 +70,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'react-toastify';
 import api from '../../axiosInstance';
+import RichTextEditor from '../../components/TextEditor';
 
 interface BlogEditorProps {
     open: boolean;
@@ -588,7 +589,10 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
                                 />
                             </Grid>
                             <Grid size={{ xs: 12 }}>
-                                <Box sx={{ mb: 1, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                                <RichTextEditor
+                                initialValue = {formData.content} onChange={(e) => handleInputChange('content', e)} />
+
+                                {/* <Box sx={{ mb: 1, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                                     <ToolbarButton icon={<FormatBoldIcon />} label="Bold" onClick={() => insertFormatting('bold')} />
                                     <ToolbarButton icon={<FormatItalicIcon />} label="Italic" onClick={() => insertFormatting('italic')} />
                                     <ToolbarButton icon={<FormatUnderlinedIcon />} label="Underline" onClick={() => insertFormatting('underline')} />
@@ -623,7 +627,7 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
                                 />
                                 <Typography variant="caption" sx={{ color: '#9ca3af', mt: 1, display: 'block' }}>
                                     Supports Markdown: **bold**, *italic*, `code`, [links](url), ![images](url), lists, and more.
-                                </Typography>
+                                </Typography> */}
                             </Grid>
                         </Grid>
                     ) : (
