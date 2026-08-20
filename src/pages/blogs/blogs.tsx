@@ -110,7 +110,7 @@ interface Blog {
     readTime: number;
     metaTitle?: string;
     metaDescription?: string;
-    metaKeywords?: string[];
+    metaKeywords?: string;
     createdAt?: string;
     updatedAt?: string;
 }
@@ -153,7 +153,7 @@ const BlogManagement: React.FC = () => {
     });
 
     // Table/Grid state
-    const [viewMode, setViewMode] = useState<ViewMode>('grid');
+    const [viewMode, setViewMode] = useState<ViewMode>('table');
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(12);
     const [searchTerm, setSearchTerm] = useState('');
@@ -168,13 +168,12 @@ const BlogManagement: React.FC = () => {
     useEffect(() => {
         loadBlogs();
         loadCategories();
-        loadStats();
     }, []);
 
     const loadBlogs = async () => {
         try {
             setLoading(true);
-            const response = await api.get(`/blogs?limit=200&status=${statusFilter}`);
+            const response = await api.get(`/blogs?limit=200`);
             const data = response.data.data || [];
             setBlogs(data);
         } catch (error: any) {
@@ -193,24 +192,6 @@ const BlogManagement: React.FC = () => {
         }
     };
 
-    const loadStats = async () => {
-        try {
-            const response = await api.get('/blogs/stats');
-            setStats(response.data.data || {
-                total: 0,
-                published: 0,
-                draft: 0,
-                archived: 0,
-                pending: 0,
-                featured: 0,
-                totalViews: 0,
-                totalLikes: 0,
-                categoryStats: [],
-            });
-        } catch (error: any) {
-            console.error('Failed to load stats', error);
-        }
-    };
 
     const handleDelete = async (blog: Blog) => {
         const result = await Swal.fire({
@@ -228,7 +209,6 @@ const BlogManagement: React.FC = () => {
                 await api.delete(`/blogs/${blog._id}`);
                 toast.success('Blog deleted successfully');
                 loadBlogs();
-                loadStats();
             } catch (error: any) {
                 toast.error(error.response?.data?.error || 'Failed to delete blog');
             }
@@ -240,7 +220,6 @@ const BlogManagement: React.FC = () => {
             await api.patch(`/blogs/${blog._id}/status`, { status: newStatus });
             toast.success(`Blog status changed to ${newStatus}`);
             loadBlogs();
-            loadStats();
         } catch (error: any) {
             toast.error(error.response?.data?.error || 'Failed to update status');
         }
@@ -253,21 +232,11 @@ const BlogManagement: React.FC = () => {
             });
             toast.success(`Blog ${blog.featured ? 'removed from' : 'marked as'} featured`);
             loadBlogs();
-            loadStats();
         } catch (error: any) {
             toast.error(error.response?.data?.error || 'Failed to update featured status');
         }
     };
 
-    const handleToggleLike = async (blog: Blog) => {
-        try {
-            await api.post(`/blogs/${blog._id}/like`);
-            loadBlogs();
-            loadStats();
-        } catch (error: any) {
-            toast.error(error.response?.data?.error || 'Failed to toggle like');
-        }
-    };
 
     // Filtering and sorting
     const filteredBlogs = blogs
@@ -326,126 +295,6 @@ const BlogManagement: React.FC = () => {
         const category = categories.find(cat => cat.slug === categorySlug);
         return category ? category.name : categorySlug;
     };
-
-    // Statistics Cards
-    const StatsCards = () => (
-        <Grid container spacing={3} sx={{ mb: 3 }}>
-            <Grid item xs={12} sm={6} md={2}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                    <Card sx={{ borderRadius: '16px', p: 2, height: '100%' }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Avatar sx={{ bgcolor: '#6366f1', width: 40, height: 40 }}>
-                                <ArticleIcon fontSize="small" />
-                            </Avatar>
-                            <Box>
-                                <Typography variant="h5" sx={{ fontWeight: 700, fontSize: '1.2rem' }}>
-                                    {stats.total}
-                                </Typography>
-                                <Typography variant="caption" sx={{ color: '#6b7280' }}>
-                                    Total Blogs
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Card>
-                </motion.div>
-            </Grid>
-            <Grid item xs={12} sm={6} md={2}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.05 }}>
-                    <Card sx={{ borderRadius: '16px', p: 2, height: '100%' }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Avatar sx={{ bgcolor: '#10b981', width: 40, height: 40 }}>
-                                <CheckCircleIcon fontSize="small" />
-                            </Avatar>
-                            <Box>
-                                <Typography variant="h5" sx={{ fontWeight: 700, fontSize: '1.2rem' }}>
-                                    {stats.published}
-                                </Typography>
-                                <Typography variant="caption" sx={{ color: '#6b7280' }}>
-                                    Published
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Card>
-                </motion.div>
-            </Grid>
-            <Grid item xs={12} sm={6} md={2}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.1 }}>
-                    <Card sx={{ borderRadius: '16px', p: 2, height: '100%' }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Avatar sx={{ bgcolor: '#f59e0b', width: 40, height: 40 }}>
-                                <ScheduleIcon fontSize="small" />
-                            </Avatar>
-                            <Box>
-                                <Typography variant="h5" sx={{ fontWeight: 700, fontSize: '1.2rem' }}>
-                                    {stats.draft}
-                                </Typography>
-                                <Typography variant="caption" sx={{ color: '#6b7280' }}>
-                                    Drafts
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Card>
-                </motion.div>
-            </Grid>
-            <Grid item xs={12} sm={6} md={2}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.15 }}>
-                    <Card sx={{ borderRadius: '16px', p: 2, height: '100%' }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Avatar sx={{ bgcolor: '#ef4444', width: 40, height: 40 }}>
-                                <StarIcon fontSize="small" />
-                            </Avatar>
-                            <Box>
-                                <Typography variant="h5" sx={{ fontWeight: 700, fontSize: '1.2rem' }}>
-                                    {stats.featured}
-                                </Typography>
-                                <Typography variant="caption" sx={{ color: '#6b7280' }}>
-                                    Featured
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Card>
-                </motion.div>
-            </Grid>
-            <Grid item xs={12} sm={6} md={2}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.2 }}>
-                    <Card sx={{ borderRadius: '16px', p: 2, height: '100%' }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Avatar sx={{ bgcolor: '#3b82f6', width: 40, height: 40 }}>
-                                <RemoveRedEyeIcon fontSize="small" />
-                            </Avatar>
-                            <Box>
-                                <Typography variant="h5" sx={{ fontWeight: 700, fontSize: '1.2rem' }}>
-                                    {stats.totalViews.toLocaleString()}
-                                </Typography>
-                                <Typography variant="caption" sx={{ color: '#6b7280' }}>
-                                    Total Views
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Card>
-                </motion.div>
-            </Grid>
-            <Grid item xs={12} sm={6} md={2}>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.25 }}>
-                    <Card sx={{ borderRadius: '16px', p: 2, height: '100%' }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Avatar sx={{ bgcolor: '#8b5cf6', width: 40, height: 40 }}>
-                                <ThumbUpIcon fontSize="small" />
-                            </Avatar>
-                            <Box>
-                                <Typography variant="h5" sx={{ fontWeight: 700, fontSize: '1.2rem' }}>
-                                    {stats.totalLikes.toLocaleString()}
-                                </Typography>
-                                <Typography variant="caption" sx={{ color: '#6b7280' }}>
-                                    Total Likes
-                                </Typography>
-                            </Box>
-                        </Box>
-                    </Card>
-                </motion.div>
-            </Grid>
-        </Grid>
-    );
 
     // Grid View
     const GridView = () => (
@@ -842,9 +691,6 @@ const BlogManagement: React.FC = () => {
                 </Typography>
             </Box>
 
-            {/* Statistics Cards */}
-            <StatsCards />
-
             {/* Filters and Actions */}
             <Paper sx={{ p: 2, mb: 3, borderRadius: '12px' }}>
                 <Grid container spacing={2} alignItems="center">
@@ -1062,7 +908,6 @@ const BlogManagement: React.FC = () => {
                 categories={categories}
                 onSave={() => {
                     loadBlogs();
-                    loadStats();
                 }}
             />
 

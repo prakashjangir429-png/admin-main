@@ -158,9 +158,9 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
         featured: false,
         metaTitle: '',
         metaDescription: '',
-        metaKeywords: [] as string[],
+        metaKeywords: "",
     });
-    
+
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [autoGenerateSlug, setAutoGenerateSlug] = useState(true);
@@ -170,7 +170,6 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
     const [newTag, setNewTag] = useState('');
     const [newKeyword, setNewKeyword] = useState('');
     const fileInputRef = useRef<HTMLInputElement>(null);
-    const contentEditorRef = useRef<HTMLTextAreaElement>(null);
 
     useEffect(() => {
         if (blog) {
@@ -188,7 +187,7 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
                 featured: blog.featured || false,
                 metaTitle: blog.metaTitle || '',
                 metaDescription: blog.metaDescription || '',
-                metaKeywords: blog.metaKeywords || [],
+                metaKeywords: blog.metaKeywords?.join(", ") || ""
             });
         } else {
             setFormData({
@@ -205,7 +204,7 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
                 featured: false,
                 metaTitle: '',
                 metaDescription: '',
-                metaKeywords: [],
+                metaKeywords: "",
             });
         }
         setErrors({});
@@ -235,12 +234,12 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
     const handleInputChange = (field: string, value: any) => {
         setFormData(prev => {
             const updated = { ...prev, [field]: value };
-            
+
             // Auto-generate slug from title
             if (field === 'title' && autoGenerateSlug) {
                 updated.slug = generateSlug(value);
             }
-            
+
             // Auto-generate excerpt from content if not manually set
             if (field === 'content' && !prev.excerpt) {
                 const plainText = value.replace(/<[^>]*>/g, '').trim();
@@ -248,10 +247,10 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
                     updated.excerpt = plainText.substring(0, 150) + (plainText.length > 150 ? '...' : '');
                 }
             }
-            
+
             return updated;
         });
-        
+
         // Clear error for this field
         if (errors[field]) {
             setErrors(prev => {
@@ -311,16 +310,6 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
         handleInputChange('tags', formData.tags.filter(tag => tag !== tagToRemove));
     };
 
-    const handleAddKeyword = () => {
-        if (newKeyword.trim() && !formData.metaKeywords.includes(newKeyword.trim())) {
-            handleInputChange('metaKeywords', [...formData.metaKeywords, newKeyword.trim()]);
-            setNewKeyword('');
-        }
-    };
-
-    const handleRemoveKeyword = (keywordToRemove: string) => {
-        handleInputChange('metaKeywords', formData.metaKeywords.filter(keyword => keyword !== keywordToRemove));
-    };
 
     const handleRemoveGalleryImage = (index: number) => {
         handleInputChange('image', formData.image.filter((_, i) => i !== index));
@@ -362,6 +351,12 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
             const submitData = {
                 ...formData,
                 readTime: calculateReadTime(formData.content),
+                metaKeywords: formData.metaKeywords
+                    ? formData.metaKeywords
+                        .split(",")
+                        .map((keyword) => keyword.trim())
+                        .filter(Boolean)
+                    : [],
             };
 
             if (blog) {
@@ -376,7 +371,7 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
         } catch (error: any) {
             const errorMessage = error.response?.data?.error || 'Failed to save blog';
             toast.error(errorMessage);
-            
+
             // Handle duplicate key errors
             if (errorMessage.includes('slug')) {
                 setErrors(prev => ({ ...prev, slug: errorMessage }));
@@ -385,76 +380,6 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
             setLoading(false);
         }
     };
-
-    const insertFormatting = (format: string) => {
-        const textarea = contentEditorRef.current;
-        if (!textarea) return;
-
-        const start = textarea.selectionStart;
-        const end = textarea.selectionEnd;
-        const selectedText = formData.content.substring(start, end);
-        let newText = '';
-        let cursorOffset = 0;
-
-        switch (format) {
-            case 'bold':
-                newText = `**${selectedText || 'bold text'}**`;
-                cursorOffset = selectedText ? newText.length : 2;
-                break;
-            case 'italic':
-                newText = `*${selectedText || 'italic text'}*`;
-                cursorOffset = selectedText ? newText.length : 1;
-                break;
-            case 'underline':
-                newText = `_${selectedText || 'underlined text'}_`;
-                cursorOffset = selectedText ? newText.length : 1;
-                break;
-            case 'bullet-list':
-                newText = `\n- ${selectedText || 'List item'}\n- List item 2\n- List item 3\n`;
-                cursorOffset = 2;
-                break;
-            case 'numbered-list':
-                newText = `\n1. ${selectedText || 'First item'}\n2. Second item\n3. Third item\n`;
-                cursorOffset = 3;
-                break;
-            case 'quote':
-                newText = `\n> ${selectedText || 'Blockquote text'}\n`;
-                cursorOffset = 2;
-                break;
-            case 'code':
-                newText = `\`\`\`\n${selectedText || 'code block'}\n\`\`\``;
-                cursorOffset = selectedText ? newText.length : 4;
-                break;
-            case 'link':
-                newText = `[${selectedText || 'Link text'}](url)`;
-                cursorOffset = selectedText ? newText.length - 4 : 1;
-                break;
-            case 'image':
-                newText = `![Alt text](image-url)`;
-                cursorOffset = 2;
-                break;
-            default:
-                return;
-        }
-
-        const newContent = formData.content.substring(0, start) + newText + formData.content.substring(end);
-        handleInputChange('content', newContent);
-        
-        // Set cursor position
-        setTimeout(() => {
-            textarea.focus();
-            textarea.setSelectionRange(start + cursorOffset, start + cursorOffset);
-        }, 0);
-    };
-
-    const ToolbarButton = ({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick: () => void }) => (
-        <Tooltip title={label}>
-            <IconButton size="small" onClick={onClick}>
-                {icon}
-            </IconButton>
-        </Tooltip>
-    );
-
     return (
         <Dialog
             open={open}
@@ -588,9 +513,9 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
                                     placeholder="Brief summary of the blog post"
                                 />
                             </Grid>
-                            <Grid size={{ xs: 12 }}>   
+                            <Grid size={{ xs: 12 }}>
                                 <RichTextEditor
-                                initialValue = {formData.content} onChange={(e) => handleInputChange('content', e)} />
+                                    initialValue={formData.content} onChange={(e) => handleInputChange('content', e)} />
 
                                 {/* <Box sx={{ mb: 1, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                                     <ToolbarButton icon={<FormatBoldIcon />} label="Bold" onClick={() => insertFormatting('bold')} />
@@ -888,43 +813,16 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
                         </Grid>
 
                         <Grid size={{ xs: 12 }}>
-                            <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>
-                                Meta Keywords
-                            </Typography>
-                            <Box sx={{ display: 'flex', gap: 1, mb: 1 }}>
-                                <TextField
-                                    fullWidth
-                                    size="small"
-                                    placeholder="Add keyword"
-                                    value={newKeyword}
-                                    onChange={(e) => setNewKeyword(e.target.value)}
-                                    onKeyPress={(e) => {
-                                        if (e.key === 'Enter') {
-                                            e.preventDefault();
-                                            handleAddKeyword();
-                                        }
-                                    }}
-                                />
-                                <Button
-                                    variant="contained"
-                                    size="small"
-                                    onClick={handleAddKeyword}
-                                    sx={{ backgroundColor: '#6366f1' }}
-                                >
-                                    <AddIcon />
-                                </Button>
-                            </Box>
-                            <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
-                                {formData.metaKeywords.map((keyword) => (
-                                    <Chip
-                                        key={keyword}
-                                        label={keyword}
-                                        onDelete={() => handleRemoveKeyword(keyword)}
-                                        size="small"
-                                        variant="outlined"
-                                    />
-                                ))}
-                            </Box>
+                            <TextField
+                                fullWidth
+                                label="Meta keyword"
+                                value={formData.metaKeywords}
+                                onChange={(e) => handleInputChange('metakeywords', e.target.value)}
+                                size="small"
+                                sx={{ mb: 2 }}
+                                placeholder="SEO title (max 60 characters recommended)"
+                                inputProps={{ maxLength: 200 }}
+                            />
                         </Grid>
                     </Grid>
                 </TabPanel>
