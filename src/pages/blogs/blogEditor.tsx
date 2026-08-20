@@ -588,7 +588,7 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
                                     placeholder="Brief summary of the blog post"
                                 />
                             </Grid>
-                            <Grid size={{ xs: 12 }}>
+                            <Grid size={{ xs: 12 }}>   
                                 <RichTextEditor
                                 initialValue = {formData.content} onChange={(e) => handleInputChange('content', e)} />
 
