@@ -821,7 +821,6 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
     size="small"
     sx={{ mb: 2 }}
     placeholder="Enter keywords separated by commas"
-    inputProps={{ maxLength: 200 }}
 />
                         </Grid>
                     </Grid>
