@@ -814,15 +814,15 @@ const BlogEditor: React.FC<BlogEditorProps> = ({
 
                         <Grid size={{ xs: 12 }}>
                             <TextField
-                                fullWidth
-                                label="Meta keyword"
-                                value={formData.metaKeywords}
-                                onChange={(e) => handleInputChange('metakeywords', e.target.value)}
-                                size="small"
-                                sx={{ mb: 2 }}
-                                placeholder="SEO title (max 60 characters recommended)"
-                                inputProps={{ maxLength: 200 }}
-                            />
+    fullWidth
+    label="Meta keyword"
+    value={formData.metaKeywords}
+    onChange={(e) => handleInputChange('metaKeywords', e.target.value)}  // ✅ Correct field name
+    size="small"
+    sx={{ mb: 2 }}
+    placeholder="Enter keywords separated by commas"
+    inputProps={{ maxLength: 200 }}
+/>
                         </Grid>
                     </Grid>
                 </TabPanel>
