@@ -142,7 +142,7 @@ const RichTextEditor = ({ initialValue = '', onChange, disabled = false, header 
       `}
             </style>
             <Editor
-                apiKey="cvv7pvo9jpr74j9bcg5j7mt8d0esguhdhw4dc5uoxky2pxdn" // Replace with env var
+                apiKey="4euds1y9bett392xgru7z0puauv422tdjrrn1ilvxn0gqolv" // Replace with env var
                 value={initialValue && initialValue}
                 onEditorChange={(e) => { onChange(e) }}
                 init={initConfig}
